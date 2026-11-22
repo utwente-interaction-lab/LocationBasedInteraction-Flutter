@@ -1,0 +1,31 @@
+{
+  "locationPoints": [
+    {
+      "title": "Example: text only",
+      "text": "This point only has a title and a piece of text.",
+      "latitude": 52,
+      "longitude": 7
+    },
+    {
+      "title": "Example: image from the assets folder",
+      "text": "This image is stored in assets/images/.",
+      "latitude": 52,
+      "longitude": 7,
+      "image": "assets/images/example_UT.jpg"
+    },
+    {
+      "title": "Example: image from a url",
+      "text": "This image is loaded from the internet.",
+      "latitude": 52,
+      "longitude": 7,
+      "image": "https://picsum.photos/id/1018/800/450"
+    },
+    {
+      "title": "Example: audio",
+      "text": "The audio starts playing as soon as you arrive.",
+      "latitude": 52,
+      "longitude": 7,
+      "audio": "assets/audio/example.m4a"
+    }
+  ]
+}

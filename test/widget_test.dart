@@ -1,30 +1,38 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:location_app/main.dart';
+import 'package:location_app/models/location_point.dart';
+import 'package:location_app/services/config_file_parser.dart';
+import 'package:location_app/utils/format_distance.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Home page shows the three data sources', (tester) async {
+    await tester.pumpWidget(const LocationApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Built-in config'), findsOneWidget);
+    expect(find.text('Upload config'), findsOneWidget);
+    expect(find.text('Firestore'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('formatDistance shows meters and kilometers', () {
+    expect(formatDistance(8.4), '8 meters');
+    expect(formatDistance(950), '950 meters');
+    expect(formatDistance(1234.5), '1.2 km');
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('parseConfigFile reads location points', () {
+    const json = '''
+      {
+        "locationPoints": [
+          { "title": "A", "latitude": 52, "longitude": 6.85 },
+          { "latitude": 52.1, "longitude": 6.9, "text": "No title" }
+        ]
+      }
+    ''';
+    final List<LocationPoint> points = parseConfigFile(json);
+
+    expect(points.length, 2);
+    expect(points[0].title, 'A');
+    expect(points[0].latitude, 52.0);
+    expect(points[1].displayTitle, 'Untitled location');
   });
 }
