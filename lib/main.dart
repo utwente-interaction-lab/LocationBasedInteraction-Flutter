@@ -1,7 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'firebase_options.dart';
+// import 'firebase_options.dart';
 import 'pages/home_page.dart';
 
 Future<void> main() async {
@@ -17,7 +17,7 @@ Future<void> main() async {
 Future<void> _setUpFirebase() async {
   try {
     await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
+      // options: DefaultFirebaseOptions.currentPlatform,
     );
   } catch (e) {
     debugPrint('Firebase is not set up: $e');
