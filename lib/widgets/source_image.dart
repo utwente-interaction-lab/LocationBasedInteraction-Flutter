@@ -3,10 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../utils/is_url.dart';
 
 /// Shows an image from the assets folder or from a url.
-///
-/// Examples of [source]:
-/// - `assets/images/example.png`
-/// - `https://example.com/photo.jpg`
+/// `assets/images/example.png`
+/// `https://example.com/photo.jpg`
 class SourceImage extends StatelessWidget {
   const SourceImage({super.key, required this.source});
 

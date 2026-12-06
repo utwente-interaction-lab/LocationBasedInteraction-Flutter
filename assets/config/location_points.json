@@ -3,28 +3,28 @@
     {
       "title": "Example: text only",
       "text": "This point only has a title and a piece of text.",
-      "latitude": 52,
-      "longitude": 7
+      "latitude": 52.239125858867716,
+      "longitude": 6.857882136510264
     },
     {
       "title": "Example: image from the assets folder",
       "text": "This image is stored in assets/images/.",
-      "latitude": 52,
-      "longitude": 7,
+      "latitude": 52.23892228189991,
+      "longitude": 6.856354746530969,
       "image": "assets/images/example_UT.jpg"
     },
     {
       "title": "Example: image from a url",
-      "text": "This image is loaded from the internet.",
-      "latitude": 52,
-      "longitude": 7,
-      "image": "https://picsum.photos/id/1018/800/450"
+      "text": "This image is loaded from the internet. \n Picture by Jessicajoins, licensed under CC BY-SA 4.0.",
+      "latitude": 52.23973023056665,
+      "longitude": 6.856535300650427,
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/University_of_Twente.jpg/1280px-University_of_Twente.jpg"
     },
     {
       "title": "Example: audio",
       "text": "The audio starts playing as soon as you arrive.",
-      "latitude": 52,
-      "longitude": 7,
+      "latitude": 52.239125957727765,
+      "longitude": 6.855896047617993,
       "audio": "assets/audio/example.m4a"
     }
   ]

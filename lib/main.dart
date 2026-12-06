@@ -1,11 +1,11 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+// // UNCOMMENT the following line if you want to use Firebase:
 // import 'firebase_options.dart';
 import 'pages/home_page.dart';
 
 Future<void> main() async {
-  // Needed before calling plugin code (like Firebase) in main().
   WidgetsFlutterBinding.ensureInitialized();
 
   await _setUpFirebase();
@@ -17,6 +17,7 @@ Future<void> main() async {
 Future<void> _setUpFirebase() async {
   try {
     await Firebase.initializeApp(
+      // // UNCOMMENT the following line if you want to use Firebase:
       // options: DefaultFirebaseOptions.currentPlatform,
     );
   } catch (e) {
